@@ -1,0 +1,57 @@
+<div class="container mt-4" style="max-width: 900px;">
+  <h1 class="mb-4">Album List</h1>
+
+  <div *ngIf="!isCreatePage && !isEditPage">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="input-group" style="max-width: 300px;">
+        <input type="text" 
+               class="form-control rounded-0" 
+               placeholder="ค้นหาชื่ออัลบั้ม" 
+               [(ngModel)]="searchText" 
+               (input)="fetchAlbums()">
+      </div>
+      <button class="btn btn-outline-dark rounded-0 px-4" (click)="isCreatePage = true">Create</button>
+    </div>
+
+    <table class="table table-bordered text-center align-middle" style="border-color: black;">
+      <thead>
+        <tr class="table-light">
+          <th>No</th>
+          <th>Name</th>
+          <th>Cover Photo</th>
+          <th>เพลง</th>
+          <th>Manage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let album of albums; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td class="text-start ps-3">{{ album.name }}</td>
+          <td>
+            <img [src]="album.file?.filePath 
+                ? 'http://localhost:8080' + album.file?.filePath
+                : 'https://placehold.co/100x100'" 
+                style="width: 80px; height: 80px; object-fit: cover; border: 1px solid #ccc;">
+          </td>
+          <td class="text-start ps-3">
+            <div *ngFor="let song of album.songs; let j = index">
+              {{ j + 1 }}. {{ song.name }}
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-outline-dark btn-sm rounded-0 me-2 px-3" (click)="editAlbum(album.id)">Edit</button>
+            <button class="btn btn-outline-dark btn-sm rounded-0 px-2" (click)="deleteAlbum(album.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="isCreatePage || isEditPage">
+    <app-album-form
+      [albumId]="isEditPage ? selectedAlbumId : undefined"
+      (saveComplete)="isEditPage ? onEditComplete() : onSaveComplete()"
+      (cancel)="isCreatePage = false; isEditPage = false">
+    </app-album-form>
+  </div>
+</div>
