@@ -1,4 +1,4 @@
-package Routes
+package Infrastructure
 
 import (
 	"Album-Go/Controllers"
@@ -6,7 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func SetupRouter() *gin.Engine {
+func SetupRouter(albumCtrl *Controllers.AlbumController) *gin.Engine {
 	r := gin.Default()
 
 	r.Use(func(c *gin.Context) {
@@ -25,11 +25,11 @@ func SetupRouter() *gin.Engine {
 
 	api := r.Group("/api/Album")
 	{
-		api.GET("", Controllers.GetAlbums)        // GET: /api/Album
-		api.GET("/:id", Controllers.GetAlbumByID) // GET: /api/Album/1
-		api.POST("", Controllers.CreateAlbum)
-		api.PUT("/:id", Controllers.UpdateAlbum)
-		api.DELETE("/:id", Controllers.DeleteAlbum)
+		api.GET("", albumCtrl.GetAlbums)
+		api.GET("/:id", albumCtrl.GetAlbumByID)
+		api.POST("", albumCtrl.CreateAlbum)
+		api.PUT("/:id", albumCtrl.UpdateAlbum)
+		api.DELETE("/:id", albumCtrl.DeleteAlbum)
 	}
 
 	return r

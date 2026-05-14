@@ -1,16 +1,21 @@
 package main
 
 import (
-	"Album-Go/Config"
-	"Album-Go/Routes"
+	"Album-Go/Controllers"
+	"Album-Go/Infrastructure"
+	"Album-Go/Infrastructure/Repositories"
+	"Album-Go/Usecases"
 	"fmt"
 )
 
 func main() {
+	Infrastructure.ConnectDatabase()
 
-	Config.ConnectDatabase()
+	albumRepo := Repositories.NewAlbumRepository(Infrastructure.DB)
+	albumUsecase := Usecases.NewAlbumUsecase(albumRepo)
+	albumCtrl := Controllers.NewAlbumController(albumUsecase)
 
-	r := Routes.SetupRouter()
+	r := Infrastructure.SetupRouter(albumCtrl)
 
 	fmt.Println("-------------------------------------------")
 	fmt.Println("Server is running on http://localhost:8080")
